@@ -11,7 +11,7 @@ pipeline {
         }
         stage('code') {
             steps {
-                git 'https://github.com/G-Sadik/waf'
+                git 'https://github.com'
             }
         }
         stage('qat') {
@@ -25,7 +25,7 @@ pipeline {
         }
         stage('dp-check') {
             steps {
-                dependencyCheck additionalArguments: '--scan ./', odcInstallation: 'dp-check'
+                dependencyCheck additionalArguments: '--scan ./', odcInstallation: 'dp-check', nvdCredentialsId: 'nvd-key'
                 dependencyCheckPublisher pattern: '**/dependency-check-report.xml'
             }
         }
