@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+logs/
+tmp/
+tmp_ppt_inspect/
+output/
+output-screenshots/
+Hybrid WAF_files/
+Hybrid WAF.html
+*.pdf
+README.md
+setup.py
+.git/
+.gitignore
+.gitattributes
