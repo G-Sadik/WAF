@@ -11,7 +11,7 @@ pipeline {
         }
         stage('code') {
             steps {
-                git 'https://github.com/G-Sadik/WAF'
+                git 'https://github.com'
             }
         }
         stage('qat') {
@@ -52,7 +52,13 @@ pipeline {
             steps {
                 sh '''
                     docker rm -f waf || true
-                    docker run -d --name waf -p 5000:5000 sadik18/waf:v1
+                    docker run -d --name waf \
+                      -p 5000:5000 \
+                      -e ADMIN_USER=admin \
+                      -e ADMIN_PASS=admin123 \
+                      -e SECRET_KEY=waf_secret_key \
+                      -v waf_data:/app/data \
+                      sadik18/waf:v1
                 '''
             }
         }
