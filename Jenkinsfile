@@ -11,7 +11,7 @@ pipeline {
         }
         stage('code') {
             steps {
-                git 'https://github.com'
+                git 'https://github.com/G-Sadik/WAF'
             }
         }
         stage('qat') {
